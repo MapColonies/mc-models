@@ -18,12 +18,12 @@ const basemapThumbnailAnnotations: ZodFieldAnnotations<BasemapThumbnailShape> = 
   width: {
     fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
     graphql: { nullable: false },
-    tsType: TsTypes.NUMBER,
+    tsType: TsTypes.INTEGER,
   },
   height: {
     fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
     graphql: { nullable: false },
-    tsType: TsTypes.NUMBER,
+    tsType: TsTypes.INTEGER,
   },
 };
 

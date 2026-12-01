@@ -17,11 +17,12 @@ import { BASEMAP_LAYER_TYPE, BASEMAP_THUMBNAIL_TYPE } from './basemapTypes';
  * described by the `tsType`/`complexType` annotation (`BASEMAP_LAYER_TYPE`, pointing at the entity-shaped
  * 'BasemapLayer'), not by this zod validator.
  *
- * Known gap, deliberately out of scope here: `catalog-web-app-bff`'s existing hand-written
- * `CreateBasemapInput`/`UpdateBasemapInput` additionally flatten `thumbnail` into
- * `thumbnailBase64`/`thumbnailContentType` upload fields and split create vs. update essentiality -
- * an upload-semantics concern independent of the entity/union work done here. The derived `BasemapInput`
- * below is a reasonable single shape in the meantime, not yet a drop-in replacement for those two.
+ * The derived `BasemapInput` is the single write shape for both create and update in
+ * `catalog-web-app-bff` - `thumbnail` is always `{url, width, height}`, an already-hosted reference
+ * (see `basemapThumbnailModel.ts`), never raw upload bytes. Uploading the bytes and obtaining that
+ * reference is a separate, prior step (a dedicated `uploadBasemapThumbnail` mutation in the BFF); on
+ * update, a caller that isn't changing the thumbnail simply re-sends the same reference it already has
+ * from the last read.
  */
 const basemapSchema = PersistedBasemapSchema.extend({ layers: z.array(z.unknown()) });
 

@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { BasemapLayerInputSchema } from '@map-colonies/app-shared';
+import { TsTypes } from '../layerMetadata';
 import { FieldCategory } from '../common/decorators/fieldConfig/fieldConfig.decorator';
 import { createAnnotatedZodObject, registerAnnotatedZodObject, ZodFieldAnnotations } from '../common/zod';
 import { BASEMAP_LAYER_SOURCE_UNION_TYPE } from './basemapTypes';
@@ -35,6 +36,7 @@ const basemapLayerAnnotations: ZodFieldAnnotations<BasemapLayerShape> = {
   order: {
     fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
     graphql: { nullable: false },
+    tsType: TsTypes.INTEGER,
   },
   opacity: {
     fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
