@@ -1,5 +1,4 @@
 import { RasterUniquenessSchema } from '@map-colonies/app-shared';
-import { TsTypes } from '../layerMetadata';
 import { FieldCategory } from '../common/decorators/fieldConfig/fieldConfig.decorator';
 import { createAnnotatedZodObject, registerAnnotatedZodObject, ZodFieldAnnotations } from '../common/zod';
 
@@ -17,7 +16,6 @@ const rasterUniquenessAnnotations: ZodFieldAnnotations<RasterUniquenessShape> = 
   productType: {
     fieldConfig: { category: FieldCategory.GENERAL, isRequired: false },
     graphql: { nullable: true },
-    tsType: TsTypes.PRODUCTTYPE,
   },
 };
 
