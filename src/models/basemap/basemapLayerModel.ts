@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { BasemapLayerInputSchema } from '@map-colonies/app-shared';
+import { TsTypes } from '../layerMetadata';
 import { FieldCategory } from '../common/decorators/fieldConfig/fieldConfig.decorator';
 import { createAnnotatedZodObject, registerAnnotatedZodObject, ZodFieldAnnotations } from '../common/zod';
 import { BASEMAP_LAYER_SOURCE_UNION_TYPE } from './basemapTypes';
@@ -29,23 +30,24 @@ type BasemapLayerShape = typeof basemapLayerSchema.shape;
 
 const basemapLayerAnnotations: ZodFieldAnnotations<BasemapLayerShape> = {
   id: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: false },
   },
   order: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: false },
+    tsType: TsTypes.INTEGER,
   },
   opacity: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: false },
   },
   shouldBeUsedInModelDraping: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: false },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: true },
   },
   source: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true, complexType: BASEMAP_LAYER_SOURCE_UNION_TYPE },
+    fieldConfig: { category: FieldCategory.GENERAL, complexType: BASEMAP_LAYER_SOURCE_UNION_TYPE },
     graphql: { nullable: false },
     tsType: BASEMAP_LAYER_SOURCE_UNION_TYPE,
   },

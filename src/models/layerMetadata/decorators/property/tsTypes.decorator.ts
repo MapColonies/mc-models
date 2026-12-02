@@ -22,6 +22,8 @@ export interface IDescribeTsType {
   value: string;
   type: PropertiesTypes;
   importFromPackage?: string;
+  /** `PropertiesTypes.PRIMITIVE` only: explicit GraphQL scalar (e.g. `'Int'`) to use instead of the type inferred from the TS type by type-graphql/reflect-metadata (e.g. `number` -> `Float`). Must be a name importable from `type-graphql`. */
+  graphqlScalar?: string;
   /** `PropertiesTypes.UNION` only: the field name read on each branch to pick its GraphQL ObjectType (e.g. `'type'`). */
   discriminant?: string;
   /** `PropertiesTypes.UNION` only: the registered CLASS names forming the union. */
@@ -61,6 +63,11 @@ export const TsTypes = {
   NUMBER: {
     value: 'number',
     type: PropertiesTypes.PRIMITIVE,
+  },
+  INTEGER: {
+    value: 'number',
+    type: PropertiesTypes.PRIMITIVE,
+    graphqlScalar: 'Int',
   },
   OBJECT: {
     value: 'object',

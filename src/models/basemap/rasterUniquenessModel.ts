@@ -10,12 +10,12 @@ type RasterUniquenessShape = typeof RasterUniquenessSchema.shape;
  */
 const rasterUniquenessAnnotations: ZodFieldAnnotations<RasterUniquenessShape> = {
   productId: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: false },
-    graphql: { nullable: true },
+    fieldConfig: { category: FieldCategory.GENERAL },
+    graphql: { nullable: false },
   },
   productType: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: false },
-    graphql: { nullable: true },
+    fieldConfig: { category: FieldCategory.GENERAL },
+    graphql: { nullable: false },
   },
 };
 

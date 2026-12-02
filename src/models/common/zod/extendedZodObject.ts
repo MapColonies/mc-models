@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { getFieldConfigClassInfo } from '../decorators/fieldConfig/classFieldConfig.decorator';
 import { IFieldConfigInfo, IPropFieldConfigInfo } from '../decorators/fieldConfig/fieldConfig.decorator';
 import { IPropGraphQLMapping } from '../interfaces/propGraphQLMapping.interface';
-import { inferZodTsType } from './inferZodTsType';
+import { deriveZodFieldDefault, deriveZodFieldValidationConstraints, inferZodTsType, isZodFieldRequired } from './inferZodTsType';
 import { IZodFieldAnnotation, ZodFieldAnnotations } from './types';
 
 /**
@@ -72,7 +72,17 @@ export class AnnotatedZodObject<Shape extends z.ZodRawShape> {
       if (fieldConfig === undefined) {
         continue;
       }
-      ret.push(this.toFieldConfigEntry(prop, fieldConfig));
+      const zodNode = this.schema.shape[prop as keyof Shape] as z.ZodTypeAny;
+      const derivedDefault = deriveZodFieldDefault(zodNode);
+      const mergedFieldConfig: IFieldConfigInfo = {
+        isRequired: isZodFieldRequired(zodNode),
+        ...(derivedDefault !== undefined && { default: derivedDefault }),
+        ...fieldConfig,
+        ...(fieldConfig.validation !== undefined && {
+          validation: fieldConfig.validation.map((entry) => ({ ...deriveZodFieldValidationConstraints(zodNode), ...entry })),
+        }),
+      };
+      ret.push(this.toFieldConfigEntry(prop, mergedFieldConfig));
     }
     return ret;
   }
