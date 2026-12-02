@@ -25,17 +25,17 @@ type ExternalLayerSourceShape = typeof externalLayerSourceSchema.shape;
 
 const externalLayerSourceAnnotations: ZodFieldAnnotations<ExternalLayerSourceShape> = {
   type: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: false },
     tsType: TsTypes.SOURCE_TYPE,
   },
   status: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: false },
     tsType: TsTypes.RESOURCE_RESOLUTION_STATUS,
   },
   details: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true, complexType: EXTERNAL_LAYER_DETAILS_TYPE },
+    fieldConfig: { category: FieldCategory.GENERAL, complexType: EXTERNAL_LAYER_DETAILS_TYPE },
     graphql: { nullable: false },
     tsType: EXTERNAL_LAYER_DETAILS_TYPE,
   },

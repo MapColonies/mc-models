@@ -1,5 +1,4 @@
 import { BasemapThumbnailSchema } from '@map-colonies/app-shared';
-import { TsTypes } from '../layerMetadata';
 import { FieldCategory } from '../common/decorators/fieldConfig/fieldConfig.decorator';
 import { createAnnotatedZodObject, registerAnnotatedZodObject, ZodFieldAnnotations } from '../common/zod';
 
@@ -12,18 +11,8 @@ type BasemapThumbnailShape = typeof BasemapThumbnailSchema.shape;
  */
 const basemapThumbnailAnnotations: ZodFieldAnnotations<BasemapThumbnailShape> = {
   url: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: false },
-  },
-  width: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
-    graphql: { nullable: false },
-    tsType: TsTypes.INTEGER,
-  },
-  height: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
-    graphql: { nullable: false },
-    tsType: TsTypes.INTEGER,
   },
 };
 

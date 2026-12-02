@@ -10,19 +10,19 @@ type ExternalLayerDetailsShape = typeof ExternalLayerDetailsSchema.shape;
  */
 const externalLayerDetailsAnnotations: ZodFieldAnnotations<ExternalLayerDetailsShape> = {
   protocol: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: false },
   },
   name: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: false },
   },
   url: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: false },
   },
   extras: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: false },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: true },
   },
 };

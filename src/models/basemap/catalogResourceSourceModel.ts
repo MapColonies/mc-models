@@ -30,32 +30,32 @@ type CatalogResourceSourceShape = typeof catalogResourceSourceSchema.shape;
 
 const catalogResourceSourceAnnotations: ZodFieldAnnotations<CatalogResourceSourceShape> = {
   type: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: false },
     tsType: TsTypes.SOURCE_TYPE,
   },
   domain: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: false },
     tsType: TsTypes.DOMAIN,
   },
   uniqueness: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true, complexType: RASTER_UNIQUENESS_TYPE },
+    fieldConfig: { category: FieldCategory.GENERAL, complexType: RASTER_UNIQUENESS_TYPE },
     graphql: { nullable: false },
     tsType: RASTER_UNIQUENESS_TYPE,
   },
   status: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: false },
     tsType: TsTypes.RESOURCE_RESOLUTION_STATUS,
   },
   layer: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: false, complexType: LAYER_RASTER_RECORD_TYPE },
+    fieldConfig: { category: FieldCategory.GENERAL, complexType: LAYER_RASTER_RECORD_TYPE },
     graphql: { nullable: true },
     tsType: LAYER_RASTER_RECORD_TYPE,
   },
   capabilities: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: false, complexType: CAPABILITY_TYPE },
+    fieldConfig: { category: FieldCategory.GENERAL, complexType: CAPABILITY_TYPE },
     graphql: { nullable: true },
     tsType: CAPABILITY_TYPE,
   },

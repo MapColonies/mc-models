@@ -31,22 +31,22 @@ type BasemapLayerSourceShape = typeof basemapLayerSourceSchema.shape;
 
 const basemapLayerSourceAnnotations: ZodFieldAnnotations<BasemapLayerSourceShape> = {
   type: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: true },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: false },
     tsType: TsTypes.SOURCE_TYPE,
   },
   domain: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: false },
+    fieldConfig: { category: FieldCategory.GENERAL },
     graphql: { nullable: true },
     tsType: TsTypes.DOMAIN,
   },
   uniqueness: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: false, complexType: RASTER_UNIQUENESS_TYPE },
+    fieldConfig: { category: FieldCategory.GENERAL, complexType: RASTER_UNIQUENESS_TYPE },
     graphql: { nullable: true },
     tsType: RASTER_UNIQUENESS_TYPE,
   },
   details: {
-    fieldConfig: { category: FieldCategory.GENERAL, isRequired: false, complexType: EXTERNAL_LAYER_DETAILS_TYPE },
+    fieldConfig: { category: FieldCategory.GENERAL, complexType: EXTERNAL_LAYER_DETAILS_TYPE },
     graphql: { nullable: true },
     tsType: EXTERNAL_LAYER_DETAILS_TYPE,
   },
