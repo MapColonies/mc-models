@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [19.3.2](https://github.com/MapColonies/mc-models/compare/v19.3.1...v19.3.2) (2026-12-02)
+
+
+### Bug Fixes
+
+* revert generation patch from bff and propagate zod schema defs ([#306](https://github.com/MapColonies/mc-models/issues/306)) ([3c5635b](https://github.com/MapColonies/mc-models/commit/3c5635bd432ecd922e4f3f8e8665d87ea5994b02))
+
 ## [19.3.1](https://github.com/MapColonies/mc-models/compare/v19.3.0...v19.3.1) (2026-11-25)
 
 
