@@ -31,6 +31,7 @@ export interface ILayer3DMetadataV2 {
   maxRelativeAccuracyLEP90: number | undefined;
   productionSystem: string | undefined;
   productionSystemVersion: string | undefined;
+  tilesVersion: string | undefined;
   productionDate: Date | undefined;
   productStatus: RecordStatus | undefined;
   imagingTimeBeginUTC: Date | undefined;
@@ -591,12 +592,12 @@ export class Layer3DMetadataV2 implements ILayer3DMetadataV2, IMetadataCommonMod
       {
         errorMsgCode: 'validation-field.maxAbsoluteAccuracySEP90.min',
         valueType: 'value',
-        min: INGESTION_VALIDATIONS.absoluteAccuracySep90.min,
+        min: INGESTION_VALIDATIONS.accuracy.min,
       },
       {
         errorMsgCode: 'validation-field.maxAbsoluteAccuracySEP90.max',
         valueType: 'value',
-        max: INGESTION_VALIDATIONS.absoluteAccuracySep90.max,
+        max: INGESTION_VALIDATIONS.accuracy.max,
       },
     ],
   })
@@ -631,12 +632,12 @@ export class Layer3DMetadataV2 implements ILayer3DMetadataV2, IMetadataCommonMod
       {
         errorMsgCode: 'validation-field.maxRelativeAccuracySEP90.min',
         valueType: 'value',
-        min: INGESTION_VALIDATIONS.relativeAccuracySep90.min,
+        min: INGESTION_VALIDATIONS.accuracy.min,
       },
       {
         errorMsgCode: 'validation-field.maxRelativeAccuracySEP90.max',
         valueType: 'value',
-        max: INGESTION_VALIDATIONS.relativeAccuracySep90.max,
+        max: INGESTION_VALIDATIONS.accuracy.max,
       },
     ],
   })
@@ -793,6 +794,44 @@ export class Layer3DMetadataV2 implements ILayer3DMetadataV2, IMetadataCommonMod
   })
   //#endregion
   public footprint: GeoJSON | undefined = undefined;
+
+  //#region 3D: tilesVersion
+  @pycsw({
+    profile: 'mc_3d',
+    xmlElement: 'mc:tilesVersion',
+    queryableField: 'mc:tilesVersion',
+    pycswField: 'pycsw:tilesVersion',
+  })
+  @catalogDB({
+    column: {
+      name: 'tiles_version',
+      type: 'text',
+      nullable: false,
+    },
+  })
+  @tsTypes({
+    mappingType: TsTypes.STRING,
+  })
+  @graphql({
+    nullable: false,
+  })
+  @fieldConfig({
+    category: FieldCategory.GENERAL,
+    infoMsgCode: ['info-general-tooltip.required'],
+    validation: [
+      {
+        errorMsgCode: 'validation-general.required',
+        required: true,
+      },
+      {
+        errorMsgCode: 'validation-field.tilesVersion.pattern',
+        valueType: 'value',
+        pattern: INGESTION_VALIDATIONS.tilesVersion.pattern,
+      },
+    ],
+  })
+  //#endregion
+  public tilesVersion: string | undefined = undefined;
 
   //#region 3D: srsId
   @pycsw({
