@@ -32,7 +32,7 @@ export interface ILayer3DMetadataV2 {
   productionSystem: string | undefined;
   productionSystemVersion: string | undefined;
   tilesVersion: string | undefined;
-  productionDate: Date | undefined;
+  productionTimeUTC: Date | undefined;
   productStatus: RecordStatus | undefined;
   imagingTimeBeginUTC: Date | undefined;
   imagingTimeEndUTC: Date | undefined;
@@ -1042,16 +1042,16 @@ export class Layer3DMetadataV2 implements ILayer3DMetadataV2, IMetadataCommonMod
   //#endregion
   public productionSystemVersion: string | undefined = undefined;
 
-  //#region 3D: productionDate
+  //#region 3D: productionTimeUTC
   @pycsw({
     profile: 'mc_3d',
-    xmlElement: 'mc:productionDate',
-    queryableField: 'mc:productionDate',
-    pycswField: 'pycsw:productionDate',
+    xmlElement: 'mc:productionTimeUTC',
+    queryableField: 'mc:productionTimeUTC',
+    pycswField: 'pycsw:productionTimeUTC',
   })
   @catalogDB({
     column: {
-      name: 'production_date',
+      name: 'production_time_utc',
       type: 'timestamp without time zone',
       nullable: false,
     },
@@ -1073,7 +1073,7 @@ export class Layer3DMetadataV2 implements ILayer3DMetadataV2, IMetadataCommonMod
     ],
   })
   //#endregion
-  public productionDate: Date | undefined = undefined;
+  public productionTimeUTC: Date | undefined = undefined;
 
   //#region 3D: producerName
   @pycsw({
